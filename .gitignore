@@ -1,0 +1,16 @@
+# Build artifacts
+*.res
+*.obj
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.dll
+*.asi
+*.exe
+*.log
+
+# Archives
+*.zip
+*.7z
+*.rar
