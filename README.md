@@ -1,6 +1,6 @@
 # OptiScaler v10 — FixFel & MFGUnlocker (Larp 1.4)
 
-Unlocked **x6 AMD Frame Generation** for **Larp 1.4** without camera-turn artifacts, pre-configured for AMD GPUs (including **RX 5000 / 6000**) with **FSR Anti-Lag 2.0** support.
+Unlocked **AMD Frame Generation** (up to x6) for **Larp 1.4** without camera-turn artifacts, pre-configured for **low input lag** with **FSR Anti-Lag 2.0** support.
 
 > **[Download All-in-One Release (.zip)](https://github.com/xnake1/Optiscaler-FixFel-and-MFGUnlocker/releases/latest)** — or build everything yourself from official upstream repos below.
 
@@ -10,10 +10,12 @@ Unlocked **x6 AMD Frame Generation** for **Larp 1.4** without camera-turn artifa
 
 1. Extract the `.zip` from **[Releases](https://github.com/xnake1/Optiscaler-FixFel-and-MFGUnlocker/releases/latest)** into the game's `/bin` folder.
 2. Run `setup_windows.bat` and select **`5 > 1 > 2`**.
-3. Open `bin\OptiScaler.ini` and set `XeFGFlipQueue` under `[XeFG]` for your GPU:
-   - **RX 5000 / 6000:** `XeFGFlipQueue=off` *(default in this package)*
-   - **RX 7000 / 9000:** `XeFGFlipQueue=on`
-4. Launch the game, make sure Frame Generation is **OFF** inside Larp's `F10` menu (keep Upscaling **ON**), then press **`Insert`** to set **3x Max FG** *(recommended; up to 6x supported)*, optionally set an **FPS Limit** (e.g. `120`), and under **Latency → Output** select **FSR Anti-Lag 2.0**, then **Save Settings & Restart**.
+3. `bin\OptiScaler.ini` comes pre-configured for **lowest input lag** (`FTInput=2` + `XeFGFlipQueue=on`). Optionally switch profiles in `OptiScaler.ini` depending on what you prefer:
+   - **Lowest Input Lag *(default in v2, recommended 2x–3x FG)*:**
+     `FTInput=2` *(under `[FrameGen]`)* and `XeFGFlipQueue=on` *(under `[XeFG]`)*
+   - **Smooth `4x–6x` FG on mouse / RX 9000 stability fallback:**
+     `FTInput=auto` *(under `[FrameGen]`)* and `XeFGFlipQueue=off` *(under `[XeFG]`)*
+4. Launch the game, make sure Frame Generation is **OFF** inside Larp's `F10` menu (keep Upscaling **ON**), then press **`Insert`** to set **2x–3x FG** *(recommended maximum for best mouse responsiveness; higher multipliers depend on your base FPS and add latency)*, leave **FPS Limit** at `auto`, and under **Latency → Output** select **FSR Anti-Lag 2.0**, then **Save Settings & Restart**.
 
 ---
 
@@ -28,15 +30,19 @@ If you prefer not to download pre-packaged binaries, you can assemble everything
    - **[dashdogy/MFG-Unlocker](https://github.com/dashdogy/MFG-Unlocker)**
    - Place `MFGUnlocker.asi` inside `/bin/OptiScaler/plugins/`.
 3. **FixFel (`FixFel.asi`):** Compile `src/fixfel.c` + `src/fixfel.rc` from this repo (build commands below) and place `FixFel.asi` inside `/bin/OptiScaler/plugins/`.
-4. **Edit `bin\OptiScaler.ini`:** Find the **`[XeFG]`** section (for example, right below `ForceBorderless=auto`) and add:
+4. **Edit `bin\OptiScaler.ini`:**
+   Under **`[FrameGen]`**, set:
    ```ini
-   [XeFG]
-   XeFGModel=port
-   XeFGFlipQueue=off
+   FTInput=2
    ```
-   - Set **`XeFGFlipQueue=off`** on **RX 5000 / 6000** GPUs.
-   - Set **`XeFGFlipQueue=on`** on **RX 7000 / 9000** GPUs.
-5. Launch the game, make sure Frame Generation is **OFF** inside Larp's `F10` menu (keep Upscaling **ON**), then press **`Insert`** to configure **3x Max FG**, optional **FPS Limit** (`120`), and **Latency → Output: FSR Anti-Lag 2.0**, then **Save Settings & Restart**.
+   Under **`[XeFG]`** (for example, right below `ForceBorderless=auto`), add:
+   ```ini
+   XeFGModel=port
+   XeFGFlipQueue=on
+   ```
+   - Use **`FTInput=2` + `XeFGFlipQueue=on`** *(recommended with **2x–3x FG**)* for the lowest mouse/input latency.
+   - Switch to **`FTInput=auto` + `XeFGFlipQueue=off`** if you want smoother **`4x–6x` FG** camera pacing on mouse (slightly more latency), or if **`XeFGFlipQueue=on`** crashes on your GPU.
+5. Launch the game, make sure Frame Generation is **OFF** inside Larp's `F10` menu (keep Upscaling **ON**), then press **`Insert`** to configure **2x–3x FG**, leave **FPS Limit** at `auto`, and set **Latency → Output: FSR Anti-Lag 2.0**, then **Save Settings & Restart**.
 
 ---
 
@@ -45,8 +51,9 @@ If you prefer not to download pre-packaged binaries, you can assemble everything
 - **Turn OFF in-game Frame Gen (`F10` menu):** Keep Frame Generation disabled inside Larp's own `F10` menu (with Upscaling enabled) so only OptiScaler's Frame Gen (`Insert`) runs.
 
 - **AMD Adrenalin version:** Updating to **AMD Adrenalin 26.10.1 or newer** is recommended — and required on **RX 7000 / RX 9000** GPUs when using `XeFGFlipQueue=on` (per [MFGUnlocker's XeMFG docs](https://github.com/dashdogy/MFG-Unlocker/blob/v1.7.3/docs/xemfg.md)).
-- **Crashing with `XeFGFlipQueue=on` (e.g. RX 9000):** Make sure you are on **Adrenalin 26.10.1+**, set `ForceBorderless=true` in `OptiScaler.ini`, or switch back to `XeFGFlipQueue=off`.
-- **Still seeing camera-turn ghosting?** Press **`Insert` → `ASI`** (or check `OptiScaler\plugins\FixFel.log`) to verify **`FixFel.asi`** loaded cleanly, and stick to **3x Max FG** if using `XeFGFlipQueue=off`.
+- **Crashing with `XeFGFlipQueue=on` (e.g. RX 9000):** Make sure you are on **Adrenalin 26.10.1+**, set `ForceBorderless=true` in `OptiScaler.ini`, or switch to `XeFGFlipQueue=off` + `FTInput=auto`.
+- **Camera hitching or mouse skipping at 4x–6x?** Keep **2x–3x FG** when using `XeFGFlipQueue=on` + `FTInput=2` *(higher multipliers depend on your base FPS and amplify mouse polling gaps across generated frames)*. Leave `FramerateLimit=auto` in `OptiScaler.ini`, or switch to **`XeFGFlipQueue=off` + `FTInput=auto`** if you want smoother 4x–6x camera motion.
+- **Still seeing camera-turn ghosting?** Press **`Insert` → `ASI`** (or check `OptiScaler\plugins\FixFel.log`) to verify **`FixFel.asi`** loaded cleanly, and make sure in-game FG (`F10`) is OFF.
 - **NVIDIA RTX GPUs (untested, experimental):** In `setup_windows.bat`, choose **`5 > 2` (Nvidia)** instead of `5 > 1 > 2`, keep `XeFGFlipQueue=off`, and set **Latency → Output** to **`Reflex`** (or `Auto`) instead of Anti-Lag 2.0.
 
 ---
