@@ -13,7 +13,7 @@ Unlocked **x6 AMD Frame Generation** for **Larp 1.4** without camera-turn artifa
 3. Open `bin\OptiScaler.ini` and set `XeFGFlipQueue` under `[XeFG]` for your GPU:
    - **RX 5000 / 6000:** `XeFGFlipQueue=off` *(default in this package)*
    - **RX 7000 / 9000:** `XeFGFlipQueue=on`
-4. Launch the game, press **`Insert`**, set **3x Max FG** *(recommended; up to 6x supported)*, optionally set an **FPS Limit** (e.g. `120`), and under **Latency → Output** select **FSR Anti-Lag 2.0**, then **Save Settings & Restart**.
+4. Launch the game, make sure Frame Generation is **OFF** inside Larp's `F10` menu (keep Upscaling **ON**), then press **`Insert`** to set **3x Max FG** *(recommended; up to 6x supported)*, optionally set an **FPS Limit** (e.g. `120`), and under **Latency → Output** select **FSR Anti-Lag 2.0**, then **Save Settings & Restart**.
 
 ---
 
@@ -36,11 +36,13 @@ If you prefer not to download pre-packaged binaries, you can assemble everything
    ```
    - Set **`XeFGFlipQueue=off`** on **RX 5000 / 6000** GPUs.
    - Set **`XeFGFlipQueue=on`** on **RX 7000 / 9000** GPUs.
-5. Launch the game, press **`Insert`**, configure **3x Max FG**, optional **FPS Limit** (`120`), and **Latency → Output: FSR Anti-Lag 2.0**, then **Save Settings & Restart**.
+5. Launch the game, make sure Frame Generation is **OFF** inside Larp's `F10` menu (keep Upscaling **ON**), then press **`Insert`** to configure **3x Max FG**, optional **FPS Limit** (`120`), and **Latency → Output: FSR Anti-Lag 2.0**, then **Save Settings & Restart**.
 
 ---
 
 ## Driver Notes & Troubleshooting
+
+- **Turn OFF in-game Frame Gen (`F10` menu):** Keep Frame Generation disabled inside Larp's own `F10` menu (with Upscaling enabled) so only OptiScaler's Frame Gen (`Insert`) runs.
 
 - **AMD Adrenalin version:** Updating to **AMD Adrenalin 26.10.1 or newer** is recommended — and required on **RX 7000 / RX 9000** GPUs when using `XeFGFlipQueue=on` (per [MFGUnlocker's XeMFG docs](https://github.com/dashdogy/MFG-Unlocker/blob/v1.7.3/docs/xemfg.md)).
 - **Crashing with `XeFGFlipQueue=on` (e.g. RX 9000):** Make sure you are on **Adrenalin 26.10.1+**, set `ForceBorderless=true` in `OptiScaler.ini`, or switch back to `XeFGFlipQueue=off`.
