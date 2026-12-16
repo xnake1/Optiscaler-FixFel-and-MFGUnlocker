@@ -50,11 +50,12 @@ If you prefer not to download pre-packaged binaries, you can assemble everything
 
 - **Turn OFF in-game Frame Gen (`F10` menu):** Keep Frame Generation disabled inside Larp's own `F10` menu (with Upscaling enabled) so only OptiScaler's Frame Gen (`Insert`) runs.
 
-- **AMD Adrenalin version:** Updating to **AMD Adrenalin 26.10.1 or newer** is recommended — and required on **RX 7000 / RX 9000** GPUs when using `XeFGFlipQueue=on` (per [MFGUnlocker's XeMFG docs](https://github.com/dashdogy/MFG-Unlocker/blob/v1.7.3/docs/xemfg.md)).
+- **AMD Adrenalin version:** Updating to **AMD Adrenalin 26.10.1 or newer** is recommended — it is used by MFGUnlocker for **driver flip metering on RX 7000 / RX 9000** (especially RX 9000 at 2x; RX 6000 and higher multipliers use MFGUnlocker's software flip queue, per [MFGUnlocker's XeMFG docs](https://github.com/dashdogy/MFG-Unlocker/blob/v1.7.3/docs/xemfg.md)).
 - **Crashing with `XeFGFlipQueue=on` (e.g. RX 9000):** Make sure you are on **Adrenalin 26.10.1+**, set `ForceBorderless=true` in `OptiScaler.ini`, or switch to `XeFGFlipQueue=off` + `FTInput=auto`.
-- **Camera hitching or mouse skipping at 4x–6x?** Keep **2x–3x FG** when using `XeFGFlipQueue=on` + `FTInput=2` *(higher multipliers depend on your base FPS and amplify mouse polling gaps across generated frames)*. Leave `FramerateLimit=auto` in `OptiScaler.ini`, or switch to **`XeFGFlipQueue=off` + `FTInput=auto`** if you want smoother 4x–6x camera motion.
+- **Mouse choppiness at `4x–6x`?** With `XeFGFlipQueue=on` + `FTInput=2`, stick to **2x–3x FG** when playing with a **mouse** *(the game reads mouse input once per real engine frame, so interpolating 4–5 frames in between makes camera turns look uneven; controllers don't suffer from this)*. If you want smooth **4x–6x** on mouse, switch to **`XeFGFlipQueue=off` + `FTInput=auto`**.
+- **Camera hitching above ~45 base FPS?** Keep **`FramerateLimit=auto`** in `OptiScaler.ini` — forcing an FPS cap in OptiScaler can trigger camera-pacing hitches with `XeFG`.
 - **Still seeing camera-turn ghosting?** Press **`Insert` → `ASI`** (or check `OptiScaler\plugins\FixFel.log`) to verify **`FixFel.asi`** loaded cleanly, and make sure in-game FG (`F10`) is OFF.
-- **NVIDIA RTX GPUs (untested, experimental):** In `setup_windows.bat`, choose **`5 > 2` (Nvidia)** instead of `5 > 1 > 2`, keep `XeFGFlipQueue=off`, and set **Latency → Output** to **`Reflex`** (or `Auto`) instead of Anti-Lag 2.0.
+- **NVIDIA RTX GPUs (unsupported / unconfirmed):** Tested on AMD only. If you want to try on RTX, choose **`5 > 2` (Nvidia)** in `setup_windows.bat`, change **`XeFGFlipQueue=off`** (and **`FTInput=auto`** if needed), and set **Latency → Output** to **`Reflex`** (or `Auto`). *(Note: an RTX 2080 user reported FG ran, but camera-turn ghosting remained.)*
 
 ---
 
