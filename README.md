@@ -40,6 +40,15 @@ If you prefer not to download pre-packaged binaries, you can assemble everything
 
 ---
 
+## Driver Notes & Troubleshooting
+
+- **AMD Adrenalin version:** Updating to **AMD Adrenalin 26.10.1 or newer** is recommended — and required on **RX 7000 / RX 9000** GPUs when using `XeFGFlipQueue=on` (per [MFGUnlocker's XeMFG docs](https://github.com/dashdogy/MFG-Unlocker/blob/v1.7.3/docs/xemfg.md)).
+- **Crashing with `XeFGFlipQueue=on` (e.g. RX 9000):** Make sure you are on **Adrenalin 26.10.1+**, set `ForceBorderless=true` in `OptiScaler.ini`, or switch back to `XeFGFlipQueue=off`.
+- **Still seeing camera-turn ghosting?** Press **`Insert` → `ASI`** (or check `OptiScaler\plugins\FixFel.log`) to verify **`FixFel.asi`** loaded cleanly, and stick to **3x Max FG** if using `XeFGFlipQueue=off`.
+- **NVIDIA RTX GPUs (untested, experimental):** In `setup_windows.bat`, choose **`5 > 2` (Nvidia)** instead of `5 > 1 > 2`, keep `XeFGFlipQueue=off`, and set **Latency → Output** to **`Reflex`** (or `Auto`) instead of Anti-Lag 2.0.
+
+---
+
 ## Credits & Upstream Projects
 
 - **OptiScaler:** [https://github.com/optiscaler/OptiScaler](https://github.com/optiscaler/OptiScaler)
